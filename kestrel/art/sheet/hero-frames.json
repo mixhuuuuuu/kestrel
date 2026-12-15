@@ -1,0 +1,112 @@
+{
+  "source": "art/source/Pixel-Art Spider Hero Sprite Sheet.png",
+  "frame": [
+    128,
+    128
+  ],
+  "pivot": [
+    64.0,
+    120.0
+  ],
+  "scale": 0.74,
+  "animations": {
+    "idle": {
+      "frames": 6,
+      "frame_time": 0.14,
+      "loop": true,
+      "row": 1,
+      "source": "segments [0, 1, 2, 3, 4, 5]"
+    },
+    "run": {
+      "frames": 8,
+      "frame_time": 0.065,
+      "loop": true,
+      "row": 2,
+      "source": "segments [0, 1, 2, 3, 4, 5, 6, 7]"
+    },
+    "jump": {
+      "frames": 8,
+      "frame_time": 0.08,
+      "loop": false,
+      "row": 3,
+      "source": "segments [0, 1, 2, 3, 4, 5, 6, 7]"
+    },
+    "land": {
+      "frames": 3,
+      "frame_time": 0.07,
+      "loop": false,
+      "row": 4,
+      "source": "segments [0, 1, 2]"
+    },
+    "dash": {
+      "frames": 3,
+      "frame_time": 0.06,
+      "loop": false,
+      "row": 4,
+      "source": "segments [3, 4, 5]"
+    },
+    "hurt": {
+      "frames": 2,
+      "frame_time": 0.16,
+      "loop": false,
+      "row": 4,
+      "source": "segments [6, 7]"
+    },
+    "punch1": {
+      "frames": 3,
+      "frame_time": 0.055,
+      "loop": false,
+      "row": 5,
+      "source": "segments [0, 1, 2]"
+    },
+    "punch2": {
+      "frames": 3,
+      "frame_time": 0.055,
+      "loop": false,
+      "row": 5,
+      "source": "segments [0, 3, 4]"
+    },
+    "punch3": {
+      "frames": 3,
+      "frame_time": 0.075,
+      "loop": false,
+      "row": 5,
+      "source": "segments [7, 5, 6]"
+    },
+    "kick": {
+      "frames": 5,
+      "frame_time": 0.055,
+      "loop": false,
+      "row": 6,
+      "source": "segments [0, 1, 2, 3, 4]"
+    },
+    "special": {
+      "frames": 3,
+      "frame_time": 0.085,
+      "loop": false,
+      "row": 6,
+      "source": "x-windows [780, 925, 930, 1105, 1060, 1254]"
+    },
+    "down": {
+      "frames": 4,
+      "frame_time": 0.11,
+      "loop": false,
+      "row": 7,
+      "source": "segments [0, 1, 2, 3]"
+    },
+    "getup": {
+      "frames": 4,
+      "frame_time": 0.09,
+      "loop": false,
+      "row": 7,
+      "source": "segments [4, 5, 6, 7]"
+    },
+    "victory": {
+      "frames": 8,
+      "frame_time": 0.12,
+      "loop": true,
+      "row": 8,
+      "source": "segments [0, 1, 2, 3, 4, 5, 6, 7]"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# build artifacts
+**/bin/
+**/obj/
+*.pdb
+*.user
+
+# local capture output (F12 screenshots land here)
+**/screenshots/
+
+# owner-supplied comic scans — Marvel material, kept local, not redistributed
+comic/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

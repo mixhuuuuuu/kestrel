@@ -1,0 +1,11 @@
+# keep files byte-exact: no CRLF/LF rewriting
+* -text
+
+# explicit binary declarations
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+*.exe binary
+*.dll binary
+*.pdb binary

@@ -1,0 +1,20 @@
+title rendered, art loaded: True
+enemy art loaded: thug=True brute=True sentry=True doom=True
+phase after start: Playing  player x=220
+level complete at step 3811
+final phase: Complete
+player x: 10852 / finish 10850
+health: 100
+kills: 38  coins: 159  score: 10326
+enemies alive: 0
+max simultaneous melee attackers: 2 (cap 2), sentry fire: 1 (cap 1)
+doom alive: False
+gate x=3000 open=True blocked=0.0s
+gate x=7150 open=True blocked=0.9s
+gate x=9950 open=True blocked=0.1s
+gate x=10280 open=True blocked=0.0s
+gate 3000 opened: blocked 0.0s, still inside: none
+gate 7150 opened: blocked 0.9s, still inside: none
+gate 9950 opened: blocked 0.1s, still inside: none
+gate 10280 opened: blocked 0.0s, still inside: none
+RESULT: PASS

@@ -1,0 +1,1627 @@
+{
+  "thug": {
+    "sheet": "thug sheet.png",
+    "sheet_size": [
+      1254,
+      1254
+    ],
+    "cell": [
+      156.75,
+      156.75
+    ],
+    "frame": 192,
+    "pivot": [
+      96,
+      168
+    ],
+    "target_height": 92,
+    "scale": 0.64789,
+    "reference_height": 142,
+    "anims": {
+      "idle": [
+        {
+          "file": "thug_idle_00.png",
+          "row": 0,
+          "col": 0,
+          "blob_box": [
+            66,
+            4,
+            133,
+            156
+          ]
+        },
+        {
+          "file": "thug_idle_01.png",
+          "row": 0,
+          "col": 1,
+          "blob_box": [
+            66,
+            4,
+            138,
+            156
+          ]
+        },
+        {
+          "file": "thug_idle_02.png",
+          "row": 0,
+          "col": 2,
+          "blob_box": [
+            59,
+            4,
+            134,
+            156
+          ]
+        },
+        {
+          "file": "thug_idle_03.png",
+          "row": 0,
+          "col": 3,
+          "blob_box": [
+            54,
+            2,
+            130,
+            156
+          ]
+        },
+        {
+          "file": "thug_idle_04.png",
+          "row": 0,
+          "col": 4,
+          "blob_box": [
+            48,
+            8,
+            129,
+            156
+          ]
+        },
+        {
+          "file": "thug_idle_05.png",
+          "row": 0,
+          "col": 5,
+          "blob_box": [
+            46,
+            8,
+            127,
+            156
+          ]
+        },
+        {
+          "file": "thug_idle_06.png",
+          "row": 0,
+          "col": 6,
+          "blob_box": [
+            37,
+            14,
+            130,
+            156
+          ]
+        },
+        {
+          "file": "thug_idle_07.png",
+          "row": 0,
+          "col": 7,
+          "blob_box": [
+            31,
+            8,
+            131,
+            156
+          ]
+        }
+      ],
+      "walk": [
+        {
+          "file": "thug_walk_00.png",
+          "row": 1,
+          "col": 0,
+          "blob_box": [
+            64,
+            10,
+            128,
+            155
+          ]
+        },
+        {
+          "file": "thug_walk_01.png",
+          "row": 1,
+          "col": 1,
+          "blob_box": [
+            67,
+            11,
+            132,
+            156
+          ]
+        },
+        {
+          "file": "thug_walk_02.png",
+          "row": 1,
+          "col": 2,
+          "blob_box": [
+            55,
+            10,
+            134,
+            155
+          ]
+        },
+        {
+          "file": "thug_walk_03.png",
+          "row": 1,
+          "col": 3,
+          "blob_box": [
+            45,
+            10,
+            134,
+            155
+          ]
+        },
+        {
+          "file": "thug_walk_04.png",
+          "row": 1,
+          "col": 4,
+          "blob_box": [
+            48,
+            10,
+            118,
+            156
+          ]
+        },
+        {
+          "file": "thug_walk_05.png",
+          "row": 1,
+          "col": 5,
+          "blob_box": [
+            44,
+            11,
+            120,
+            156
+          ]
+        },
+        {
+          "file": "thug_walk_06.png",
+          "row": 1,
+          "col": 6,
+          "blob_box": [
+            52,
+            11,
+            111,
+            156
+          ]
+        },
+        {
+          "file": "thug_walk_07.png",
+          "row": 1,
+          "col": 7,
+          "blob_box": [
+            28,
+            10,
+            116,
+            156
+          ]
+        }
+      ],
+      "run": [
+        {
+          "file": "thug_run_00.png",
+          "row": 2,
+          "col": 0,
+          "blob_box": [
+            26,
+            10,
+            127,
+            151
+          ]
+        },
+        {
+          "file": "thug_run_01.png",
+          "row": 2,
+          "col": 1,
+          "blob_box": [
+            27,
+            1,
+            133,
+            153
+          ]
+        },
+        {
+          "file": "thug_run_02.png",
+          "row": 2,
+          "col": 2,
+          "blob_box": [
+            29,
+            10,
+            149,
+            151
+          ]
+        },
+        {
+          "file": "thug_run_03.png",
+          "row": 2,
+          "col": 3,
+          "blob_box": [
+            41,
+            10,
+            139,
+            152
+          ]
+        },
+        {
+          "file": "thug_run_04.png",
+          "row": 2,
+          "col": 4,
+          "blob_box": [
+            20,
+            10,
+            138,
+            150
+          ]
+        },
+        {
+          "file": "thug_run_05.png",
+          "row": 2,
+          "col": 5,
+          "blob_box": [
+            11,
+            10,
+            137,
+            144
+          ]
+        },
+        {
+          "file": "thug_run_06.png",
+          "row": 2,
+          "col": 6,
+          "blob_box": [
+            19,
+            10,
+            128,
+            149
+          ]
+        },
+        {
+          "file": "thug_run_07.png",
+          "row": 2,
+          "col": 7,
+          "blob_box": [
+            15,
+            10,
+            122,
+            153
+          ]
+        }
+      ],
+      "windup": [
+        {
+          "file": "thug_windup_00.png",
+          "row": 4,
+          "col": 0,
+          "blob_box": [
+            28,
+            8,
+            142,
+            153
+          ]
+        }
+      ],
+      "strike": [
+        {
+          "file": "thug_strike_00.png",
+          "row": 4,
+          "col": 1,
+          "blob_box": [
+            19,
+            16,
+            156,
+            144
+          ]
+        },
+        {
+          "file": "thug_strike_01.png",
+          "row": 4,
+          "col": 2,
+          "blob_box": [
+            35,
+            16,
+            151,
+            146
+          ]
+        }
+      ],
+      "hurt": [
+        {
+          "file": "thug_hurt_00.png",
+          "row": 3,
+          "col": 6,
+          "blob_box": [
+            24,
+            12,
+            126,
+            153
+          ]
+        },
+        {
+          "file": "thug_hurt_01.png",
+          "row": 3,
+          "col": 7,
+          "blob_box": [
+            30,
+            13,
+            138,
+            154
+          ]
+        }
+      ],
+      "down": [
+        {
+          "file": "thug_down_00.png",
+          "row": 6,
+          "col": 1,
+          "blob_box": [
+            23,
+            35,
+            153,
+            132
+          ]
+        },
+        {
+          "file": "thug_down_01.png",
+          "row": 6,
+          "col": 2,
+          "blob_box": [
+            30,
+            65,
+            155,
+            129
+          ]
+        },
+        {
+          "file": "thug_down_02.png",
+          "row": 6,
+          "col": 3,
+          "blob_box": [
+            23,
+            47,
+            148,
+            118
+          ]
+        }
+      ]
+    }
+  },
+  "brute": {
+    "sheet": ". BRUTE \u2014 8\u00d78 sheet.png",
+    "sheet_size": [
+      1254,
+      1254
+    ],
+    "cell": [
+      156.75,
+      156.75
+    ],
+    "frame": 192,
+    "pivot": [
+      96,
+      168
+    ],
+    "target_height": 120,
+    "scale": 0.89552,
+    "reference_height": 134,
+    "anims": {
+      "idle": [
+        {
+          "file": "brute_idle_00.png",
+          "row": 0,
+          "col": 0,
+          "blob_box": [
+            35,
+            13,
+            133,
+            151
+          ]
+        },
+        {
+          "file": "brute_idle_01.png",
+          "row": 0,
+          "col": 1,
+          "blob_box": [
+            35,
+            12,
+            129,
+            153
+          ]
+        },
+        {
+          "file": "brute_idle_02.png",
+          "row": 0,
+          "col": 2,
+          "blob_box": [
+            35,
+            12,
+            130,
+            153
+          ]
+        },
+        {
+          "file": "brute_idle_03.png",
+          "row": 0,
+          "col": 3,
+          "blob_box": [
+            37,
+            12,
+            131,
+            153
+          ]
+        },
+        {
+          "file": "brute_idle_04.png",
+          "row": 0,
+          "col": 4,
+          "blob_box": [
+            35,
+            12,
+            133,
+            153
+          ]
+        },
+        {
+          "file": "brute_idle_05.png",
+          "row": 0,
+          "col": 5,
+          "blob_box": [
+            35,
+            13,
+            129,
+            153
+          ]
+        },
+        {
+          "file": "brute_idle_06.png",
+          "row": 0,
+          "col": 6,
+          "blob_box": [
+            17,
+            13,
+            135,
+            151
+          ]
+        },
+        {
+          "file": "brute_idle_07.png",
+          "row": 0,
+          "col": 7,
+          "blob_box": [
+            21,
+            15,
+            135,
+            150
+          ]
+        }
+      ],
+      "walk": [
+        {
+          "file": "brute_walk_00.png",
+          "row": 1,
+          "col": 0,
+          "blob_box": [
+            28,
+            14,
+            134,
+            150
+          ]
+        },
+        {
+          "file": "brute_walk_01.png",
+          "row": 1,
+          "col": 1,
+          "blob_box": [
+            26,
+            12,
+            132,
+            151
+          ]
+        },
+        {
+          "file": "brute_walk_02.png",
+          "row": 1,
+          "col": 2,
+          "blob_box": [
+            29,
+            12,
+            133,
+            148
+          ]
+        },
+        {
+          "file": "brute_walk_03.png",
+          "row": 1,
+          "col": 3,
+          "blob_box": [
+            35,
+            12,
+            133,
+            150
+          ]
+        },
+        {
+          "file": "brute_walk_04.png",
+          "row": 1,
+          "col": 4,
+          "blob_box": [
+            31,
+            12,
+            135,
+            149
+          ]
+        },
+        {
+          "file": "brute_walk_05.png",
+          "row": 1,
+          "col": 5,
+          "blob_box": [
+            28,
+            12,
+            137,
+            148
+          ]
+        },
+        {
+          "file": "brute_walk_06.png",
+          "row": 1,
+          "col": 6,
+          "blob_box": [
+            30,
+            12,
+            138,
+            148
+          ]
+        },
+        {
+          "file": "brute_walk_07.png",
+          "row": 1,
+          "col": 7,
+          "blob_box": [
+            29,
+            12,
+            140,
+            150
+          ]
+        }
+      ],
+      "charge": [
+        {
+          "file": "brute_charge_00.png",
+          "row": 2,
+          "col": 0,
+          "blob_box": [
+            17,
+            13,
+            141,
+            148
+          ]
+        },
+        {
+          "file": "brute_charge_01.png",
+          "row": 2,
+          "col": 1,
+          "blob_box": [
+            14,
+            13,
+            141,
+            149
+          ]
+        },
+        {
+          "file": "brute_charge_02.png",
+          "row": 2,
+          "col": 2,
+          "blob_box": [
+            15,
+            15,
+            138,
+            149
+          ]
+        },
+        {
+          "file": "brute_charge_03.png",
+          "row": 2,
+          "col": 3,
+          "blob_box": [
+            11,
+            15,
+            141,
+            149
+          ]
+        },
+        {
+          "file": "brute_charge_04.png",
+          "row": 2,
+          "col": 4,
+          "blob_box": [
+            15,
+            19,
+            144,
+            146
+          ]
+        },
+        {
+          "file": "brute_charge_05.png",
+          "row": 2,
+          "col": 5,
+          "blob_box": [
+            10,
+            20,
+            145,
+            142
+          ]
+        },
+        {
+          "file": "brute_charge_06.png",
+          "row": 2,
+          "col": 6,
+          "blob_box": [
+            12,
+            19,
+            138,
+            146
+          ]
+        },
+        {
+          "file": "brute_charge_07.png",
+          "row": 2,
+          "col": 7,
+          "blob_box": [
+            2,
+            16,
+            137,
+            137
+          ]
+        }
+      ],
+      "windup": [
+        {
+          "file": "brute_windup_00.png",
+          "row": 4,
+          "col": 0,
+          "blob_box": [
+            22,
+            4,
+            124,
+            148
+          ]
+        }
+      ],
+      "strike": [
+        {
+          "file": "brute_strike_00.png",
+          "row": 4,
+          "col": 1,
+          "blob_box": [
+            7,
+            17,
+            143,
+            145
+          ]
+        },
+        {
+          "file": "brute_strike_01.png",
+          "row": 4,
+          "col": 2,
+          "blob_box": [
+            10,
+            19,
+            140,
+            145
+          ]
+        }
+      ],
+      "hurt": [
+        {
+          "file": "brute_hurt_00.png",
+          "row": 3,
+          "col": 6,
+          "blob_box": [
+            37,
+            9,
+            146,
+            144
+          ]
+        },
+        {
+          "file": "brute_hurt_01.png",
+          "row": 3,
+          "col": 7,
+          "blob_box": [
+            30,
+            8,
+            131,
+            141
+          ]
+        }
+      ],
+      "down": [
+        {
+          "file": "brute_down_00.png",
+          "row": 6,
+          "col": 1,
+          "blob_box": [
+            7,
+            29,
+            132,
+            118
+          ]
+        },
+        {
+          "file": "brute_down_01.png",
+          "row": 6,
+          "col": 2,
+          "blob_box": [
+            0,
+            65,
+            152,
+            117
+          ]
+        },
+        {
+          "file": "brute_down_02.png",
+          "row": 6,
+          "col": 3,
+          "blob_box": [
+            13,
+            51,
+            135,
+            120
+          ]
+        }
+      ]
+    }
+  },
+  "sentry": {
+    "sheet": "sentry sheet.png",
+    "sheet_size": [
+      1536,
+      1024
+    ],
+    "cell": [
+      192.0,
+      256.0
+    ],
+    "frame": 192,
+    "pivot": [
+      96,
+      168
+    ],
+    "target_height": 62,
+    "scale": 0.36047,
+    "reference_height": 172,
+    "anims": {
+      "hover": [
+        {
+          "file": "sentry_hover_00.png",
+          "row": 0,
+          "col": 0,
+          "blob_box": [
+            27,
+            26,
+            174,
+            197
+          ]
+        },
+        {
+          "file": "sentry_hover_01.png",
+          "row": 0,
+          "col": 1,
+          "blob_box": [
+            27,
+            25,
+            172,
+            193
+          ]
+        },
+        {
+          "file": "sentry_hover_02.png",
+          "row": 0,
+          "col": 2,
+          "blob_box": [
+            28,
+            21,
+            174,
+            204
+          ]
+        },
+        {
+          "file": "sentry_hover_03.png",
+          "row": 0,
+          "col": 3,
+          "blob_box": [
+            31,
+            25,
+            173,
+            199
+          ]
+        },
+        {
+          "file": "sentry_hover_04.png",
+          "row": 0,
+          "col": 4,
+          "blob_box": [
+            28,
+            25,
+            169,
+            197
+          ]
+        },
+        {
+          "file": "sentry_hover_05.png",
+          "row": 0,
+          "col": 5,
+          "blob_box": [
+            33,
+            34,
+            171,
+            210
+          ]
+        },
+        {
+          "file": "sentry_hover_06.png",
+          "row": 0,
+          "col": 6,
+          "blob_box": [
+            32,
+            35,
+            171,
+            209
+          ]
+        },
+        {
+          "file": "sentry_hover_07.png",
+          "row": 0,
+          "col": 7,
+          "blob_box": [
+            28,
+            25,
+            169,
+            195
+          ]
+        }
+      ],
+      "strafe": [
+        {
+          "file": "sentry_strafe_00.png",
+          "row": 1,
+          "col": 0,
+          "blob_box": [
+            27,
+            31,
+            172,
+            211
+          ]
+        },
+        {
+          "file": "sentry_strafe_01.png",
+          "row": 1,
+          "col": 1,
+          "blob_box": [
+            26,
+            31,
+            172,
+            193
+          ]
+        },
+        {
+          "file": "sentry_strafe_02.png",
+          "row": 1,
+          "col": 2,
+          "blob_box": [
+            15,
+            31,
+            171,
+            197
+          ]
+        },
+        {
+          "file": "sentry_strafe_03.png",
+          "row": 1,
+          "col": 3,
+          "blob_box": [
+            8,
+            30,
+            172,
+            202
+          ]
+        },
+        {
+          "file": "sentry_strafe_04.png",
+          "row": 1,
+          "col": 4,
+          "blob_box": [
+            15,
+            30,
+            171,
+            209
+          ]
+        },
+        {
+          "file": "sentry_strafe_05.png",
+          "row": 1,
+          "col": 5,
+          "blob_box": [
+            0,
+            33,
+            173,
+            193
+          ]
+        },
+        {
+          "file": "sentry_strafe_06.png",
+          "row": 1,
+          "col": 6,
+          "blob_box": [
+            12,
+            32,
+            166,
+            206
+          ]
+        },
+        {
+          "file": "sentry_strafe_07.png",
+          "row": 1,
+          "col": 7,
+          "blob_box": [
+            26,
+            31,
+            170,
+            197
+          ]
+        }
+      ],
+      "attack": [
+        {
+          "file": "sentry_attack_00.png",
+          "row": 2,
+          "col": 0,
+          "blob_box": [
+            28,
+            28,
+            172,
+            193
+          ]
+        },
+        {
+          "file": "sentry_attack_01.png",
+          "row": 2,
+          "col": 1,
+          "blob_box": [
+            29,
+            28,
+            174,
+            193
+          ]
+        },
+        {
+          "file": "sentry_attack_02.png",
+          "row": 2,
+          "col": 2,
+          "blob_box": [
+            28,
+            25,
+            174,
+            192
+          ]
+        },
+        {
+          "file": "sentry_attack_03.png",
+          "row": 2,
+          "col": 3,
+          "blob_box": [
+            24,
+            28,
+            191,
+            194
+          ]
+        },
+        {
+          "file": "sentry_attack_04.png",
+          "row": 2,
+          "col": 4,
+          "blob_box": [
+            33,
+            24,
+            191,
+            189
+          ]
+        },
+        {
+          "file": "sentry_attack_05.png",
+          "row": 2,
+          "col": 5,
+          "blob_box": [
+            0,
+            27,
+            171,
+            189
+          ]
+        }
+      ],
+      "down": [
+        {
+          "file": "sentry_down_00.png",
+          "row": 3,
+          "col": 4,
+          "blob_box": [
+            38,
+            9,
+            184,
+            208
+          ]
+        },
+        {
+          "file": "sentry_down_01.png",
+          "row": 3,
+          "col": 5,
+          "blob_box": [
+            27,
+            9,
+            177,
+            205
+          ]
+        },
+        {
+          "file": "sentry_down_02.png",
+          "row": 3,
+          "col": 6,
+          "blob_box": [
+            41,
+            21,
+            187,
+            212
+          ]
+        },
+        {
+          "file": "sentry_down_03.png",
+          "row": 3,
+          "col": 7,
+          "blob_box": [
+            20,
+            19,
+            177,
+            208
+          ]
+        }
+      ]
+    }
+  },
+  "doom": {
+    "sheet": "doom(boss sheet).png",
+    "sheet_size": [
+      1254,
+      1254
+    ],
+    "cell": [
+      156.75,
+      156.75
+    ],
+    "frame": 192,
+    "pivot": [
+      96,
+      168
+    ],
+    "target_height": 138,
+    "scale": 0.96503,
+    "reference_height": 143,
+    "anims": {
+      "idle": [
+        {
+          "file": "doom_idle_00.png",
+          "row": 0,
+          "col": 0,
+          "blob_box": [
+            15,
+            9,
+            131,
+            156
+          ]
+        },
+        {
+          "file": "doom_idle_01.png",
+          "row": 0,
+          "col": 1,
+          "blob_box": [
+            19,
+            9,
+            133,
+            156
+          ]
+        },
+        {
+          "file": "doom_idle_02.png",
+          "row": 0,
+          "col": 2,
+          "blob_box": [
+            17,
+            11,
+            140,
+            156
+          ]
+        },
+        {
+          "file": "doom_idle_03.png",
+          "row": 0,
+          "col": 3,
+          "blob_box": [
+            29,
+            9,
+            129,
+            156
+          ]
+        },
+        {
+          "file": "doom_idle_04.png",
+          "row": 0,
+          "col": 4,
+          "blob_box": [
+            15,
+            10,
+            126,
+            156
+          ]
+        },
+        {
+          "file": "doom_idle_05.png",
+          "row": 0,
+          "col": 5,
+          "blob_box": [
+            10,
+            11,
+            126,
+            156
+          ]
+        },
+        {
+          "file": "doom_idle_06.png",
+          "row": 0,
+          "col": 6,
+          "blob_box": [
+            21,
+            16,
+            133,
+            156
+          ]
+        },
+        {
+          "file": "doom_idle_07.png",
+          "row": 0,
+          "col": 7,
+          "blob_box": [
+            15,
+            10,
+            141,
+            156
+          ]
+        }
+      ],
+      "walk": [
+        {
+          "file": "doom_walk_00.png",
+          "row": 1,
+          "col": 0,
+          "blob_box": [
+            19,
+            11,
+            122,
+            156
+          ]
+        },
+        {
+          "file": "doom_walk_01.png",
+          "row": 1,
+          "col": 1,
+          "blob_box": [
+            16,
+            13,
+            119,
+            155
+          ]
+        },
+        {
+          "file": "doom_walk_02.png",
+          "row": 1,
+          "col": 2,
+          "blob_box": [
+            15,
+            11,
+            120,
+            154
+          ]
+        },
+        {
+          "file": "doom_walk_03.png",
+          "row": 1,
+          "col": 3,
+          "blob_box": [
+            10,
+            11,
+            121,
+            156
+          ]
+        },
+        {
+          "file": "doom_walk_04.png",
+          "row": 1,
+          "col": 4,
+          "blob_box": [
+            18,
+            11,
+            117,
+            156
+          ]
+        },
+        {
+          "file": "doom_walk_05.png",
+          "row": 1,
+          "col": 5,
+          "blob_box": [
+            13,
+            11,
+            110,
+            156
+          ]
+        },
+        {
+          "file": "doom_walk_06.png",
+          "row": 1,
+          "col": 6,
+          "blob_box": [
+            19,
+            12,
+            116,
+            156
+          ]
+        },
+        {
+          "file": "doom_walk_07.png",
+          "row": 1,
+          "col": 7,
+          "blob_box": [
+            21,
+            11,
+            117,
+            156
+          ]
+        }
+      ],
+      "run": [
+        {
+          "file": "doom_run_00.png",
+          "row": 2,
+          "col": 0,
+          "blob_box": [
+            10,
+            13,
+            125,
+            152
+          ]
+        },
+        {
+          "file": "doom_run_01.png",
+          "row": 2,
+          "col": 1,
+          "blob_box": [
+            4,
+            12,
+            131,
+            152
+          ]
+        },
+        {
+          "file": "doom_run_02.png",
+          "row": 2,
+          "col": 2,
+          "blob_box": [
+            17,
+            14,
+            122,
+            152
+          ]
+        },
+        {
+          "file": "doom_run_03.png",
+          "row": 2,
+          "col": 3,
+          "blob_box": [
+            19,
+            11,
+            132,
+            152
+          ]
+        },
+        {
+          "file": "doom_run_04.png",
+          "row": 2,
+          "col": 4,
+          "blob_box": [
+            18,
+            14,
+            134,
+            153
+          ]
+        },
+        {
+          "file": "doom_run_05.png",
+          "row": 2,
+          "col": 5,
+          "blob_box": [
+            9,
+            13,
+            132,
+            152
+          ]
+        },
+        {
+          "file": "doom_run_06.png",
+          "row": 2,
+          "col": 6,
+          "blob_box": [
+            11,
+            17,
+            142,
+            149
+          ]
+        },
+        {
+          "file": "doom_run_07.png",
+          "row": 2,
+          "col": 7,
+          "blob_box": [
+            11,
+            16,
+            140,
+            149
+          ]
+        }
+      ],
+      "windup": [
+        {
+          "file": "doom_windup_00.png",
+          "row": 4,
+          "col": 0,
+          "blob_box": [
+            13,
+            9,
+            137,
+            155
+          ]
+        }
+      ],
+      "strike": [
+        {
+          "file": "doom_strike_00.png",
+          "row": 4,
+          "col": 1,
+          "blob_box": [
+            12,
+            13,
+            156,
+            156
+          ]
+        },
+        {
+          "file": "doom_strike_01.png",
+          "row": 4,
+          "col": 2,
+          "blob_box": [
+            15,
+            15,
+            155,
+            151
+          ]
+        }
+      ],
+      "slam": [
+        {
+          "file": "doom_slam_00.png",
+          "row": 5,
+          "col": 0,
+          "blob_box": [
+            16,
+            11,
+            140,
+            153
+          ]
+        },
+        {
+          "file": "doom_slam_01.png",
+          "row": 5,
+          "col": 1,
+          "blob_box": [
+            22,
+            5,
+            142,
+            153
+          ]
+        },
+        {
+          "file": "doom_slam_02.png",
+          "row": 5,
+          "col": 2,
+          "blob_box": [
+            7,
+            3,
+            155,
+            155
+          ]
+        }
+      ],
+      "shoot": [
+        {
+          "file": "doom_shoot_00.png",
+          "row": 5,
+          "col": 3,
+          "blob_box": [
+            24,
+            13,
+            156,
+            153
+          ]
+        },
+        {
+          "file": "doom_shoot_01.png",
+          "row": 5,
+          "col": 4,
+          "blob_box": [
+            6,
+            21,
+            156,
+            153
+          ]
+        }
+      ],
+      "hurt": [
+        {
+          "file": "doom_hurt_00.png",
+          "row": 3,
+          "col": 6,
+          "blob_box": [
+            26,
+            14,
+            140,
+            154
+          ]
+        },
+        {
+          "file": "doom_hurt_01.png",
+          "row": 3,
+          "col": 7,
+          "blob_box": [
+            24,
+            7,
+            137,
+            154
+          ]
+        }
+      ],
+      "down": [
+        {
+          "file": "doom_down_00.png",
+          "row": 6,
+          "col": 1,
+          "blob_box": [
+            21,
+            26,
+            146,
+            135
+          ]
+        },
+        {
+          "file": "doom_down_01.png",
+          "row": 6,
+          "col": 2,
+          "blob_box": [
+            26,
+            63,
+            151,
+            134
+          ]
+        },
+        {
+          "file": "doom_down_02.png",
+          "row": 6,
+          "col": 3,
+          "blob_box": [
+            6,
+            70,
+            151,
+            127
+          ]
+        }
+      ],
+      "victory": [
+        {
+          "file": "doom_victory_00.png",
+          "row": 7,
+          "col": 0,
+          "blob_box": [
+            24,
+            0,
+            137,
+            149
+          ]
+        },
+        {
+          "file": "doom_victory_01.png",
+          "row": 7,
+          "col": 1,
+          "blob_box": [
+            21,
+            1,
+            134,
+            149
+          ]
+        },
+        {
+          "file": "doom_victory_02.png",
+          "row": 7,
+          "col": 2,
+          "blob_box": [
+            22,
+            3,
+            144,
+            148
+          ]
+        },
+        {
+          "file": "doom_victory_03.png",
+          "row": 7,
+          "col": 3,
+          "blob_box": [
+            17,
+            0,
+            136,
+            149
+          ]
+        },
+        {
+          "file": "doom_victory_04.png",
+          "row": 7,
+          "col": 4,
+          "blob_box": [
+            29,
+            2,
+            132,
+            149
+          ]
+        },
+        {
+          "file": "doom_victory_05.png",
+          "row": 7,
+          "col": 5,
+          "blob_box": [
+            15,
+            0,
+            148,
+            147
+          ]
+        },
+        {
+          "file": "doom_victory_06.png",
+          "row": 7,
+          "col": 6,
+          "blob_box": [
+            18,
+            0,
+            152,
+            147
+          ]
+        },
+        {
+          "file": "doom_victory_07.png",
+          "row": 7,
+          "col": 7,
+          "blob_box": [
+            25,
+            2,
+            134,
+            147
+          ]
+        }
+      ]
+    }
+  }
+}
