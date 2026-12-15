@@ -50,6 +50,9 @@ namespace Kestrel
                 Shot(world, outDir, "03-coldopen.png");
 
                 int beatsSeen = 0, cutStep = 0, shotBeat = 0;
+                int[] shotAt = { 1, 6, 11, 14 };
+                string[] shotName = { "04-caption.png", "05-caption-queens.png",
+                                      "06-caption-offer.png", "07-caption-doombots.png" };
                 while (world.Phase == Phase.Cutscene && cutStep < 2400)
                 {
                     var ci = new InputState();
@@ -57,15 +60,14 @@ namespace Kestrel
                     world.Update(1f / 60f, ci);
                     if (world.Story != null && world.Story.Seen > beatsSeen)
                         beatsSeen = world.Story.Seen;
-                    if (shotBeat == 0 && cutStep == 64)
+
+                    // one frame per chosen beat, taken once the caption is fully typed out
+                    if (shotBeat < shotAt.Length && world.Story != null && world.Story.Current != null
+                        && world.Story.Index == shotAt[shotBeat]
+                        && world.Story.Reveal >= world.Story.Current.Text.Length)
                     {
-                        Shot(world, outDir, "04-caption.png");
-                        shotBeat = 1;
-                    }
-                    else if (shotBeat == 1 && cutStep == 216)
-                    {
-                        Shot(world, outDir, "05-caption-queens.png");
-                        shotBeat = 2;
+                        Shot(world, outDir, shotName[shotBeat]);
+                        shotBeat++;
                     }
                     cutStep++;
                 }
@@ -73,9 +75,18 @@ namespace Kestrel
                     + " in " + cutStep + " steps, final phase=" + world.Phase);
                 log.Add("chapter 1 cleared flag: " + world.Save.ChapterClear[0]);
 
+                int panelsWanted = 0, panelsFound = 0;
+                foreach (var b in world.Story.Beats)
+                {
+                    if (string.IsNullOrEmpty(b.Panel)) continue;
+                    panelsWanted++;
+                    if (StoryArt.Get(b.Panel) != null) panelsFound++;
+                }
+                log.Add("cutscene panels: " + panelsFound + " / " + panelsWanted + " load from art/story/c1/panels");
+
                 bool act1 = Play(world, outDir, "c1", 9000, log);
                 log.Add("chapter 1 cleared flag after run: " + world.Save.ChapterClear[0]);
-                act1 = act1 && beatsSeen >= 7;
+                act1 = act1 && beatsSeen >= 16;
 
                 // ---------------------------------------------------------- act 2
                 log.Add("");
@@ -117,11 +128,34 @@ namespace Kestrel
             bool shotSpecial = false;
             bool shotDoom = false;
             bool shotFuse = false;
+            bool shotEpilogue = false;
+            int epilogueSteps = 0;
             int maxMelee = 0, maxSentryFire = 0;
             int detonations = 0;
 
             for (int step = 0; step < maxSteps; step++)
             {
+                if (world.Phase == Phase.Cutscene)
+                {
+                    // epilogue captions after the finish line: drive them to the results card
+                    var ci = new InputState();
+                    if (step % 26 == 0) ci.ConfirmPressed = true;
+                    world.Update(1f / 60f, ci);
+                    epilogueSteps++;
+                    if (!shotEpilogue && epilogueSteps > 44)
+                    {
+                        Shot(world, outDir, tag + "-13-epilogue.png");
+                        shotEpilogue = true;
+                    }
+                    if (world.Phase == Phase.Complete)
+                    {
+                        log.Add("level complete at step " + step + " (after epilogue)");
+                        Shot(world, outDir, tag + "-99-complete.png");
+                        break;
+                    }
+                    continue;
+                }
+
                 var input = new InputState();
 
                 Enemy near = null;

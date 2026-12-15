@@ -38,6 +38,8 @@ namespace Kestrel
         public readonly Dictionary<EnemyType, Art> EnemyArt = new Dictionary<EnemyType, Art>();
         public Backdrop Bg;
         public StoryPlayer Story;
+        /// <summary>True when the current caption sequence is an epilogue that ends on the results screen.</summary>
+        public bool StoryReturnsToComplete;
         public int Chapter;
         public int ChapterPick;
         public readonly SaveData Save;
@@ -133,6 +135,7 @@ namespace Kestrel
 
         public void StartRun(Level level)
         {
+            StoryReturnsToComplete = false;
             Level = level;
             if (Bg != null) { Bg.Dispose(); Bg = null; }
             Bg = Backdrop.Load(Level.Scene);
@@ -219,6 +222,7 @@ namespace Kestrel
         public void BeginChapter1()
         {
             Chapter = 0;
+            StoryReturnsToComplete = false;
             StartRun(Level.CreateQueens());
             Story = new StoryPlayer(StoryPlayer.Chapter1());
             Phase = Phase.Cutscene;
@@ -228,7 +232,9 @@ namespace Kestrel
         {
             if (Story == null) { Phase = Phase.Playing; return; }
             Story.Update(dt, input.ConfirmPressed || input.PunchPressed, input.BackPressed);
-            if (Story.Done) Phase = Phase.Playing;
+            if (!Story.Done) return;
+            Phase = StoryReturnsToComplete ? Phase.Complete : Phase.Playing;
+            if (StoryReturnsToComplete) MenuIndex = 0;
         }
 
         /// <summary>True when the player has cleared the chapter that is loaded.</summary>
@@ -443,9 +449,20 @@ namespace Kestrel
                 Save.ChapterClear[Chapter] = true;
             Save.Save();
 
-            Phase = Phase.Complete;
-            MenuIndex = 0;
             Shake = 6f;
+
+            if (Level.Scene == "queens" && Chapter >= 0)
+            {
+                // chapter 1 ends on the blast: play the epilogue before the results card
+                Story = new StoryPlayer(StoryPlayer.Chapter1Outro());
+                StoryReturnsToComplete = true;
+                Phase = Phase.Cutscene;
+            }
+            else
+            {
+                Phase = Phase.Complete;
+                MenuIndex = 0;
+            }
         }
 
         void ResolvePunchHits()

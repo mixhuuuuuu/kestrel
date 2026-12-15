@@ -5,10 +5,11 @@ painted backdrop loaded: True scene=queens
 === ACT 1: chapter 1, Queens rooftops ===
 menu: Title index=0
 chapter select: Chapters pick=0
-after chapter 1 select: Cutscene beats=7 scene=queens
-cold open: captions advanced=7 in 339 steps, final phase=Playing
+after chapter 1 select: Cutscene beats=16 scene=queens
+cold open: captions advanced=16 in 807 steps, final phase=Playing
 chapter 1 cleared flag: True
-level complete at step 1849
+cutscene panels: 16 / 16 load from art/story/c1/panels
+level complete at step 2002 (after epilogue)
 final phase: Complete
 player x: 4082 / finish 4080
 health: 100

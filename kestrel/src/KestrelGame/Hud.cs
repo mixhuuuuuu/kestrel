@@ -308,50 +308,80 @@ namespace Kestrel
             g.InterpolationMode = old;
         }
 
-        void DrawStoryScene(Graphics g, string scene, float t)
-        {
-            float zoom = 1.03f + 0.035f * Util.Clamp01(t / 24f);
+        static readonly Dictionary<Bitmap, Bitmap> blurCache = new Dictionary<Bitmap, Bitmap>();
 
-            if (scene == "peter")
+        /// <summary>Tiny upscale-friendly copy of a panel, used as an ambient fill behind it.</summary>
+        static Bitmap Blur(Bitmap src)
+        {
+            Bitmap blurred;
+            if (blurCache.TryGetValue(src, out blurred)) return blurred;
+
+            // two-stage downscale: thumbnail -> mid -> screen, so the fill is a soft wash
+            int tw = Math.Max(8, src.Width / 12), th = Math.Max(8, src.Height / 12);
+            using (var small = new Bitmap(tw, th, System.Drawing.Imaging.PixelFormat.Format32bppPArgb))
             {
-                var room = StoryArt.Get("peter_room");
-                Cover(g, room, zoom, 0f, 0f);
-                if (room == null)
+                using (var sg = Graphics.FromImage(small))
                 {
-                    using (var b = new SolidBrush(Color.FromArgb(255, 46, 36, 28)))
-                        g.FillRectangle(b, 0, 0, 1280, 720);
+                    sg.InterpolationMode = InterpolationMode.HighQualityBilinear;
+                    sg.DrawImage(src, new Rectangle(0, 0, tw, th));
+                }
+                blurred = new Bitmap(200, Math.Max(2, (int)(200f * src.Height / src.Width)),
+                    System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+                using (var mg = Graphics.FromImage(blurred))
+                {
+                    mg.InterpolationMode = InterpolationMode.HighQualityBilinear;
+                    mg.DrawImage(small, new Rectangle(0, 0, blurred.Width, blurred.Height));
                 }
             }
-            else
-            {
-                Cover(g, StoryArt.Get("queens_sky"), zoom, 0f, 0f);
-                Cover(g, StoryArt.Get("queens_near"), zoom * 1.02f,
-                    (float)Math.Sin(t * 0.12f) * 16f, 6f);
-            }
-
-            // keep the caption legible without flattening the painting
-            using (var lg = new LinearGradientBrush(new RectangleF(0, 400, 1280, 320),
-                Color.FromArgb(0, 4, 6, 9), Color.FromArgb(190, 4, 6, 9), 90f))
-                g.FillRectangle(lg, 0, 400, 1280, 320);
+            blurCache[src] = blurred;
+            return blurred;
         }
 
-        static string[] Wrap(Graphics g, string text, Font f, float width)
+        Art StoryArtFor(string kind)
         {
-            var words = text.Split(' ');
-            var lines = new System.Collections.Generic.List<string>();
-            string cur = "";
-            foreach (var w in words)
+            switch (kind)
             {
-                string test = cur.Length == 0 ? w : cur + " " + w;
-                if (cur.Length > 0 && g.MeasureString(test, f).Width > width)
-                {
-                    lines.Add(cur);
-                    cur = w;
-                }
-                else cur = test;
+                case "doom": return EnemyArt[EnemyType.Doom];
+                case "doombot": return EnemyArt[EnemyType.Doombot];
+                case "thug": return EnemyArt[EnemyType.Thug];
+                case "brute": return EnemyArt[EnemyType.Brute];
+                case "sentry": return EnemyArt[EnemyType.Sentry];
+                default: return Art;
             }
-            if (cur.Length > 0) lines.Add(cur);
-            return lines.ToArray();
+        }
+
+        void DrawBeatBackground(Graphics g, string scene, float t)
+        {
+            Bitmap baseBmp = null, nearBmp = null;
+            switch (scene)
+            {
+                case "peter": baseBmp = StoryArt.Get("peter_room"); break;
+                case "throne": baseBmp = StoryArt.Get("throne_room"); break;
+                case "warehouse":
+                    baseBmp = StoryArt.Get("warehouse_back");
+                    nearBmp = StoryArt.Get("warehouse_front");
+                    break;
+                default:
+                    baseBmp = StoryArt.Get("queens_sky");
+                    nearBmp = StoryArt.Get("queens_near");
+                    break;
+            }
+
+            if (baseBmp == null)
+            {
+                using (var lg = new LinearGradientBrush(new RectangleF(0, 0, 1280, 720),
+                    Color.FromArgb(255, 26, 24, 22), Color.FromArgb(255, 8, 9, 11), 90f))
+                    g.FillRectangle(lg, 0, 0, 1280, 720);
+                return;
+            }
+
+            Cover(g, baseBmp, 1f, 0f, 0f);
+            if (nearBmp != null) Cover(g, nearBmp, 1f, (float)Math.Sin(t * 0.1f) * 12f, 0f);
+        }
+
+        void DrawStoryScene(Graphics g, string scene, float t)
+        {
+            DrawBeatBackground(g, scene, t);
         }
 
         void DrawCutscene(Graphics g)
@@ -359,7 +389,74 @@ namespace Kestrel
             var beat = Story != null ? Story.Current : null;
             if (beat == null) return;
 
-            DrawStoryScene(g, beat.Scene, Story.Index * 5f + Story.T);
+            float prog = Util.Clamp01(Story.T / Math.Max(0.6f, beat.Hold));
+            float ease = prog * prog * (3f - 2f * prog);
+            float zoom = beat.ZoomFrom + (beat.ZoomTo - beat.ZoomFrom) * ease;
+            float pan = beat.PanFrom + (beat.PanTo - beat.PanFrom) * ease;
+            float sceneT = Story.Index * 5f + Story.T;
+
+            Bitmap panelBmp = string.IsNullOrEmpty(beat.Panel) ? null : StoryArt.Get(beat.Panel);
+
+            using (var black = new SolidBrush(Color.FromArgb(255, 4, 5, 7)))
+                g.FillRectangle(black, 0, 0, 1280, 720);
+
+            if (panelBmp != null)
+            {
+                // blurred copy of the panel fills the frame; the panel itself sits sharp on top
+                var soft = Blur(panelBmp);
+                float cs = Math.Max(1280f / soft.Width, 720f / soft.Height);
+                g.DrawImage(soft, new RectangleF((1280f - soft.Width * cs) / 2f, (720f - soft.Height * cs) / 2f,
+                    soft.Width * cs, soft.Height * cs));
+                using (var dim = new SolidBrush(Color.FromArgb(150, 4, 5, 8)))
+                    g.FillRectangle(dim, 0, 0, 1280, 720);
+
+                float fit = Math.Min(1280f / panelBmp.Width, 720f / panelBmp.Height) * zoom;
+                float w = panelBmp.Width * fit, h = panelBmp.Height * fit;
+                float x = w >= 1280f ? (1280f - w) * beat.FocusX : (1280f - w) / 2f;
+                float y = h >= 720f ? (720f - h) * beat.FocusY : (720f - h) / 2f;
+                var old = g.InterpolationMode;
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.DrawImage(panelBmp, new RectangleF(x, y, w, h));
+                g.InterpolationMode = old;
+
+                using (var edge = new Pen(Color.FromArgb(90, 8, 10, 14), 2f))
+                    g.DrawRectangle(edge, x, y, w, h);
+
+                // scrims: caption card below, chapter tag above
+                using (var lg = new LinearGradientBrush(new RectangleF(0, 400, 1280, 320),
+                    Color.FromArgb(0, 4, 6, 9), Color.FromArgb(210, 4, 6, 9), 90f))
+                    g.FillRectangle(lg, 0, 400, 1280, 320);
+                using (var lg = new LinearGradientBrush(new RectangleF(0, 0, 1280, 120),
+                    Color.FromArgb(190, 4, 6, 9), Color.FromArgb(0, 4, 6, 9), 90f))
+                    g.FillRectangle(lg, 0, 0, 1280, 120);
+            }
+            else
+            {
+                var st = g.Save();
+                g.TranslateTransform(640f + pan, 360f);
+                g.ScaleTransform(zoom, zoom);
+                g.TranslateTransform(-640f, -360f);
+
+                DrawBeatBackground(g, beat.Scene, sceneT);
+
+                if (beat.Actors != null)
+                {
+                    foreach (var a in beat.Actors)
+                    {
+                        var art = StoryArtFor(a.Kind);
+                        if (art == null || !art.Loaded) continue;
+                        int frame = a.Frame >= 0 ? a.Frame : art.FrameIndex(a.Anim, sceneT + a.Phase);
+                        art.Draw(g, a.Anim, frame, a.X, a.Y, a.Scale, a.Flip, a.Alpha);
+                    }
+                }
+
+                g.Restore(st);
+
+                // depth haze along the very bottom so feet sit on the floor
+                using (var lg = new LinearGradientBrush(new RectangleF(0, 540, 1280, 180),
+                    Color.FromArgb(0, 4, 6, 9), Color.FromArgb(120, 4, 6, 9), 90f))
+                    g.FillRectangle(lg, 0, 540, 1280, 180);
+            }
 
             float lb = Story.Letterbox;
             int bar = (int)(86 * lb);
@@ -375,8 +472,9 @@ namespace Kestrel
             TextR(g, (Story.Index + 1) + " / " + Story.Beats.Count, fMono,
                 Color.FromArgb(160, 220, 230, 235), 1240f, 30f);
 
-            // caption card
-            var card = new RectangleF(96f, 448f, 1088f, 168f);
+            // caption card: bottom of frame over a panel, top of frame over sprite staging
+            float cardY = panelBmp != null ? 432f : 96f;
+            var card = new RectangleF(96f, cardY, 1088f, 176f);
             FillRound(g, card.X, card.Y, card.Width, card.Height, 10f, Color.FromArgb(214, 7, 11, 15));
             using (var b = new SolidBrush(Color.FromArgb(220, 242, 166, 51)))
                 g.FillRectangle(b, card.X, card.Y, 5f, card.Height);
@@ -398,8 +496,26 @@ namespace Kestrel
             TextR(g, "ENTER / (A)  NEXT     ESC  SKIP", fSmall,
                 Color.FromArgb(170, 210, 222, 228), 1240f, 688f);
 
-            Text(g, "A narration adaptation in Doom's voice", fSmall,
+            Text(g, "Panels: Marvel, Challenges of Doom: Spider-Man #1  \u00b7  captions written for this game", fSmall,
                 Color.FromArgb(110, 200, 215, 220), 40f, 688f);
+        }
+        static string[] Wrap(Graphics g, string text, Font f, float width)
+        {
+            var words = text.Split(' ');
+            var lines = new System.Collections.Generic.List<string>();
+            string cur = "";
+            foreach (var w in words)
+            {
+                string test = cur.Length == 0 ? w : cur + " " + w;
+                if (cur.Length > 0 && g.MeasureString(test, f).Width > width)
+                {
+                    lines.Add(cur);
+                    cur = w;
+                }
+                else cur = test;
+            }
+            if (cur.Length > 0) lines.Add(cur);
+            return lines.ToArray();
         }
 
         void DrawChapterSelect(Graphics g)
