@@ -304,6 +304,7 @@ namespace Kestrel
         public int BestScore;
         public float BestTime;
         public int Runs;
+        public readonly bool[] ChapterClear = new bool[3];
 
         static string FilePath
         {
@@ -331,6 +332,12 @@ namespace Kestrel
                     else if (k == "best_score") int.TryParse(v, out s.BestScore);
                     else if (k == "best_time") float.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out s.BestTime);
                     else if (k == "runs") int.TryParse(v, out s.Runs);
+                    else if (k.StartsWith("chapter") && k.Length == 8)
+                    {
+                        int ci;
+                        if (int.TryParse(k.Substring(7), out ci) && ci >= 0 && ci < s.ChapterClear.Length)
+                            s.ChapterClear[ci] = v == "1";
+                    }
                 }
             }
             catch { }
@@ -347,6 +354,9 @@ namespace Kestrel
                     "best_score=" + BestScore,
                     "best_time=" + BestTime.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture),
                     "runs=" + Runs,
+                    "chapter0=" + (ChapterClear[0] ? 1 : 0),
+                    "chapter1=" + (ChapterClear[1] ? 1 : 0),
+                    "chapter2=" + (ChapterClear[2] ? 1 : 0),
                 });
             }
             catch { }

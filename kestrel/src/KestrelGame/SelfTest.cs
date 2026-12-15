@@ -37,12 +37,45 @@ namespace Kestrel
                 // ---------------------------------------------------------- act 1
                 log.Add("");
                 log.Add("=== ACT 1: chapter 1, Queens rooftops ===");
-                var start = new InputState { ConfirmPressed = true };
-                world.Update(1f / 60f, start);
-                log.Add("phase after start: " + world.Phase + "  player x=" + world.Player.X.ToString("0")
-                    + "  level=" + world.Level.Length.ToString("0") + "px scene=" + world.Level.Scene);
+                log.Add("menu: " + world.Phase + " index=" + world.MenuIndex);
+
+                world.Update(1f / 60f, new InputState { ConfirmPressed = true });
+                log.Add("chapter select: " + world.Phase + " pick=" + world.ChapterPick);
+                Shot(world, outDir, "02-chapters.png");
+
+                world.Update(1f / 60f, new InputState { ConfirmPressed = true });
+                log.Add("after chapter 1 select: " + world.Phase
+                    + " beats=" + (world.Story != null ? world.Story.Beats.Count : 0)
+                    + " scene=" + world.Level.Scene);
+                Shot(world, outDir, "03-coldopen.png");
+
+                int beatsSeen = 0, cutStep = 0, shotBeat = 0;
+                while (world.Phase == Phase.Cutscene && cutStep < 2400)
+                {
+                    var ci = new InputState();
+                    if (cutStep % 26 == 0) ci.ConfirmPressed = true;
+                    world.Update(1f / 60f, ci);
+                    if (world.Story != null && world.Story.Seen > beatsSeen)
+                        beatsSeen = world.Story.Seen;
+                    if (shotBeat == 0 && cutStep == 64)
+                    {
+                        Shot(world, outDir, "04-caption.png");
+                        shotBeat = 1;
+                    }
+                    else if (shotBeat == 1 && cutStep == 216)
+                    {
+                        Shot(world, outDir, "05-caption-queens.png");
+                        shotBeat = 2;
+                    }
+                    cutStep++;
+                }
+                log.Add("cold open: captions advanced=" + beatsSeen
+                    + " in " + cutStep + " steps, final phase=" + world.Phase);
+                log.Add("chapter 1 cleared flag: " + world.Save.ChapterClear[0]);
 
                 bool act1 = Play(world, outDir, "c1", 9000, log);
+                log.Add("chapter 1 cleared flag after run: " + world.Save.ChapterClear[0]);
+                act1 = act1 && beatsSeen >= 7;
 
                 // ---------------------------------------------------------- act 2
                 log.Add("");

@@ -3,7 +3,11 @@ enemy art loaded: thug=True brute=True sentry=True doombot=True doom=True
 painted backdrop loaded: True scene=queens
 
 === ACT 1: chapter 1, Queens rooftops ===
-phase after start: Playing  player x=220  level=4200px scene=queens
+menu: Title index=0
+chapter select: Chapters pick=0
+after chapter 1 select: Cutscene beats=7 scene=queens
+cold open: captions advanced=7 in 339 steps, final phase=Playing
+chapter 1 cleared flag: True
 level complete at step 1849
 final phase: Complete
 player x: 4082 / finish 4080
@@ -20,6 +24,7 @@ gate 2600 opened: blocked 0.0s, still inside: none
 doombot detonated at x=3136
 doombots detonated: 4
 act c1: PASS
+chapter 1 cleared flag after run: True
 
 === ACT 2: v0.4 slice regression (11200px) ===
 slice reloaded: length=11200px scene=city backdrop=False

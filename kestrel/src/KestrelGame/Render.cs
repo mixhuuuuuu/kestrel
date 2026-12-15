@@ -133,6 +133,9 @@ namespace Kestrel
                 return;
             }
 
+            if (Phase == Phase.Chapters) { DrawChapterSelect(g); return; }
+            if (Phase == Phase.Cutscene) { DrawCutscene(g); return; }
+
             float shakeX = 0f, shakeY = 0f;
             if (Shake > 0.2f)
             {

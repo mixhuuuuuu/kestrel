@@ -5,7 +5,7 @@ using System.IO;
 
 namespace Kestrel
 {
-    public enum Phase { Title, Help, Playing, Paused, Complete, GameOver }
+    public enum Phase { Title, Help, Chapters, Cutscene, Playing, Paused, Complete, GameOver }
 
     public sealed class RunResult
     {
@@ -37,6 +37,9 @@ namespace Kestrel
         public readonly Art Art;
         public readonly Dictionary<EnemyType, Art> EnemyArt = new Dictionary<EnemyType, Art>();
         public Backdrop Bg;
+        public StoryPlayer Story;
+        public int Chapter;
+        public int ChapterPick;
         public readonly SaveData Save;
 
         int nextEnemyId = 1;
@@ -172,6 +175,8 @@ namespace Kestrel
                 case Phase.Help:
                     if (input.BackPressed || input.ConfirmPressed) Phase = Phase.Title;
                     break;
+                case Phase.Chapters: UpdateChapters(input); break;
+                case Phase.Cutscene: UpdateCutscene(dt, input); break;
                 case Phase.Playing: UpdatePlay(dt, input); break;
                 case Phase.Paused: UpdatePause(input); break;
                 case Phase.Complete: UpdateComplete(input); break;
@@ -192,9 +197,47 @@ namespace Kestrel
             if (input.BackPressed) { ExitRequested = true; return; }
             if (input.ConfirmPressed)
             {
-                if (MenuIndex == 0) StartRun();
+                if (MenuIndex == 0) { Phase = Phase.Chapters; ChapterPick = 0; }
                 else if (MenuIndex == 1) Phase = Phase.Help;
                 else ExitRequested = true;
+            }
+        }
+
+        void UpdateChapters(InputState input)
+        {
+            if (input.Up) ChapterPick = (ChapterPick + 2) % 3;
+            else if (input.Down) ChapterPick = (ChapterPick + 1) % 3;
+
+            if (input.BackPressed) { Phase = Phase.Title; MenuIndex = 0; return; }
+            if (input.ConfirmPressed && ChapterPick == 0) BeginChapter1();
+        }
+
+        /// <summary>
+        /// Chapter 1: cold open captions, then the Queens rooftops run the captions
+        /// are talking about. Chapter 2 and 3 are selectable but locked in this build.
+        /// </summary>
+        public void BeginChapter1()
+        {
+            Chapter = 0;
+            StartRun(Level.CreateQueens());
+            Story = new StoryPlayer(StoryPlayer.Chapter1());
+            Phase = Phase.Cutscene;
+        }
+
+        void UpdateCutscene(float dt, InputState input)
+        {
+            if (Story == null) { Phase = Phase.Playing; return; }
+            Story.Update(dt, input.ConfirmPressed || input.PunchPressed, input.BackPressed);
+            if (Story.Done) Phase = Phase.Playing;
+        }
+
+        /// <summary>True when the player has cleared the chapter that is loaded.</summary>
+        public bool ChapterCleared
+        {
+            get
+            {
+                int i = Chapter;
+                return i >= 0 && i < Save.ChapterClear.Length && Save.ChapterClear[i];
             }
         }
 
@@ -396,6 +439,8 @@ namespace Kestrel
             if (Score > Save.BestScore) { Save.BestScore = Score; Result.NewBest = true; }
             if (Save.BestTime <= 0f || Elapsed < Save.BestTime) Save.BestTime = Elapsed;
             Save.TotalCoins += Coins;
+            if (Level.Scene == "queens" && Chapter >= 0 && Chapter < Save.ChapterClear.Length)
+                Save.ChapterClear[Chapter] = true;
             Save.Save();
 
             Phase = Phase.Complete;

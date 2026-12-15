@@ -142,7 +142,7 @@ namespace Kestrel
                 g.FillRectangle(b, 100f, 254f, 360f, 6f);
             Text(g, "A SIDE-SCROLLING RUN-AND-BRAWL", fSmall, Color.FromArgb(210, 220, 230, 235), 102f, 272f);
 
-            string[] items = { "START RUN", "CONTROLS", "QUIT" };
+            string[] items = { "CHAPTERS", "CONTROLS", "QUIT" };
             for (int i = 0; i < items.Length; i++)
             {
                 bool sel = i == MenuIndex;
@@ -157,7 +157,7 @@ namespace Kestrel
 
             Text(g, "ENTER select    UP / DOWN move    F11 fullscreen", fSmall,
                 Color.FromArgb(150, 220, 230, 235), 100f, 600f);
-            Text(g, "v0.4 vertical slice - engine & level original, character art supplied", fSmall,
+            Text(g, "v0.5 chapter one - engine, story and level original; character art supplied", fSmall,
                 Color.FromArgb(110, 200, 215, 220), 100f, 668f);
 
             if (Save.BestScore > 0)
@@ -180,6 +180,7 @@ namespace Kestrel
                 { "Kinetic burst","K  or  (B) — radial attack, 7 s cooldown" },
                 { "Dash",        "L / Shift  or  (Y) — i-frames, 1.1 s cooldown" },
                 { "Pause",       "Esc / P  or  (Start)" },
+                { "Story",       "ENTER / (A) next line  -  ESC skips the scene" },
                 { "Fullscreen",  "F11" },
             };
 
@@ -283,6 +284,165 @@ namespace Kestrel
             }
             using (var b = new SolidBrush(Color.FromArgb(200, 242, 166, 51)))
                 g.FillRectangle(b, r.X + 28f, r.Y + 12f, 54f, 4f);
+        }
+
+        // ------------------------------------------------------------ story layer
+
+        static readonly string[] ChapterNames =
+        {
+            "A CIRCUS ACT",
+            "A COMEDY OF ERRORS",
+            "THE JESTER AND THE KING"
+        };
+
+        static readonly string[] ChapterRoman = { "I", "II", "III" };
+
+        static void Cover(Graphics g, Bitmap bmp, float zoom, float dx, float dy)
+        {
+            if (bmp == null) return;
+            float s = Math.Max(1280f / bmp.Width, 720f / bmp.Height) * zoom;
+            float w = bmp.Width * s, h = bmp.Height * s;
+            var old = g.InterpolationMode;
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            g.DrawImage(bmp, new RectangleF((1280f - w) / 2f + dx, (720f - h) / 2f + dy, w, h));
+            g.InterpolationMode = old;
+        }
+
+        void DrawStoryScene(Graphics g, string scene, float t)
+        {
+            float zoom = 1.03f + 0.035f * Util.Clamp01(t / 24f);
+
+            if (scene == "peter")
+            {
+                var room = StoryArt.Get("peter_room");
+                Cover(g, room, zoom, 0f, 0f);
+                if (room == null)
+                {
+                    using (var b = new SolidBrush(Color.FromArgb(255, 46, 36, 28)))
+                        g.FillRectangle(b, 0, 0, 1280, 720);
+                }
+            }
+            else
+            {
+                Cover(g, StoryArt.Get("queens_sky"), zoom, 0f, 0f);
+                Cover(g, StoryArt.Get("queens_near"), zoom * 1.02f,
+                    (float)Math.Sin(t * 0.12f) * 16f, 6f);
+            }
+
+            // keep the caption legible without flattening the painting
+            using (var lg = new LinearGradientBrush(new RectangleF(0, 400, 1280, 320),
+                Color.FromArgb(0, 4, 6, 9), Color.FromArgb(190, 4, 6, 9), 90f))
+                g.FillRectangle(lg, 0, 400, 1280, 320);
+        }
+
+        static string[] Wrap(Graphics g, string text, Font f, float width)
+        {
+            var words = text.Split(' ');
+            var lines = new System.Collections.Generic.List<string>();
+            string cur = "";
+            foreach (var w in words)
+            {
+                string test = cur.Length == 0 ? w : cur + " " + w;
+                if (cur.Length > 0 && g.MeasureString(test, f).Width > width)
+                {
+                    lines.Add(cur);
+                    cur = w;
+                }
+                else cur = test;
+            }
+            if (cur.Length > 0) lines.Add(cur);
+            return lines.ToArray();
+        }
+
+        void DrawCutscene(Graphics g)
+        {
+            var beat = Story != null ? Story.Current : null;
+            if (beat == null) return;
+
+            DrawStoryScene(g, beat.Scene, Story.Index * 5f + Story.T);
+
+            float lb = Story.Letterbox;
+            int bar = (int)(86 * lb);
+            using (var b = new SolidBrush(Color.FromArgb(238, 5, 7, 10)))
+            {
+                g.FillRectangle(b, 0, 0, 1280, bar);
+                g.FillRectangle(b, 0, 720 - bar, 1280, bar);
+            }
+
+            // top strip: chapter tag and caption counter
+            Text(g, "CHAPTER " + ChapterRoman[Chapter] + "  \u00b7  " + ChapterNames[Chapter],
+                fSmall, Color.FromArgb(215, 242, 166, 51), 40f, 30f);
+            TextR(g, (Story.Index + 1) + " / " + Story.Beats.Count, fMono,
+                Color.FromArgb(160, 220, 230, 235), 1240f, 30f);
+
+            // caption card
+            var card = new RectangleF(96f, 448f, 1088f, 168f);
+            FillRound(g, card.X, card.Y, card.Width, card.Height, 10f, Color.FromArgb(214, 7, 11, 15));
+            using (var b = new SolidBrush(Color.FromArgb(220, 242, 166, 51)))
+                g.FillRectangle(b, card.X, card.Y, 5f, card.Height);
+
+            Text(g, beat.Speaker, fSmall, Amber, card.X + 28f, card.Y + 18f);
+
+            var lines = Wrap(g, beat.Text, fMid, card.Width - 56f);
+            int reveal = (int)Story.Reveal;
+            float ty = card.Y + 52f;
+            foreach (var line in lines)
+            {
+                if (reveal <= 0) break;
+                string part = reveal >= line.Length ? line : line.Substring(0, reveal);
+                reveal -= line.Length;
+                Text(g, part, fMid, Color.FromArgb(236, 236, 230, 214), card.X + 28f, ty);
+                ty += 32f;
+            }
+
+            TextR(g, "ENTER / (A)  NEXT     ESC  SKIP", fSmall,
+                Color.FromArgb(170, 210, 222, 228), 1240f, 688f);
+
+            Text(g, "A narration adaptation in Doom's voice", fSmall,
+                Color.FromArgb(110, 200, 215, 220), 40f, 688f);
+        }
+
+        void DrawChapterSelect(Graphics g)
+        {
+            DrawStoryScene(g, "queens", Time * 0.4f);
+            Dim(g, 120);
+
+            var panel = new RectangleF(238f, 104f, 804f, 512f);
+            Panel(g, panel);
+            TextC(g, "SELECT A CHAPTER", fBig, Bone, 640f, 132f);
+
+            for (int i = 0; i < 3; i++)
+            {
+                bool sel = i == ChapterPick;
+                bool locked = i != 0;
+                float y = 238f + i * 104f;
+                var row = new RectangleF(292f, y, 696f, 82f);
+                if (sel)
+                {
+                    FillRound(g, row.X, row.Y, row.Width, row.Height, 8f,
+                        Color.FromArgb(locked ? 120 : 190, 30, 46, 56));
+                    using (var b = new SolidBrush(Color.FromArgb(230, 242, 166, 51)))
+                        g.FillRectangle(b, row.X, row.Y, 6f, row.Height);
+                }
+
+                Color nameColor = locked ? Color.FromArgb(120, 200, 212, 218)
+                    : sel ? Bone : Color.FromArgb(190, 232, 226, 210);
+                Text(g, "CHAPTER " + ChapterRoman[i], fSmall,
+                    locked ? Color.FromArgb(110, 200, 212, 218) : Amber, row.X + 24f, y + 10f);
+                Text(g, ChapterNames[i], fMid, nameColor, row.X + 24f, y + 34f);
+
+                string state = locked ? "LOCKED"
+                    : Save.ChapterClear[i] ? "CLEARED" : "READY";
+                Color stateColor = locked ? Color.FromArgb(110, 200, 212, 218)
+                    : Save.ChapterClear[i] ? Amber
+                    : Color.FromArgb(200, 120, 220, 210);
+                TextR(g, state, fSmall, stateColor, row.Right - 26f, y + 30f);
+            }
+
+            TextC(g, "ENTER / (A)  SELECT      ESC  BACK", fSmall,
+                Color.FromArgb(160, 210, 222, 228), 640f, 578f);
+            TextC(g, "Chapters II and III are planned, not built yet", fSmall,
+                Color.FromArgb(110, 200, 215, 220), 640f, 640f);
         }
     }
 }
