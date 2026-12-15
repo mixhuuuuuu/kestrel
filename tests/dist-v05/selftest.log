@@ -1,0 +1,47 @@
+title rendered, art loaded: True
+enemy art loaded: thug=True brute=True sentry=True doombot=True doom=True
+painted backdrop loaded: True scene=queens
+
+=== ACT 1: chapter 1, Queens rooftops ===
+phase after start: Playing  player x=220  level=4200px scene=queens
+level complete at step 1849
+final phase: Complete
+player x: 4082 / finish 4080
+health: 100
+kills: 12  coins: 47  score: 2547
+enemies alive: 0
+max simultaneous melee attackers: 2 (cap 2), sentry fire: 0 (cap 1)
+doom alive: False
+gate x=2600 open=True blocked=0.0s
+doombot detonated at x=1171
+doombot detonated at x=1948
+doombot detonated at x=2083
+gate 2600 opened: blocked 0.0s, still inside: none
+doombot detonated at x=3136
+doombots detonated: 4
+act c1: PASS
+
+=== ACT 2: v0.4 slice regression (11200px) ===
+slice reloaded: length=11200px scene=city backdrop=False
+level complete at step 3811
+final phase: Complete
+player x: 10852 / finish 10850
+health: 100
+kills: 38  coins: 159  score: 10326
+enemies alive: 0
+max simultaneous melee attackers: 2 (cap 2), sentry fire: 1 (cap 1)
+doom alive: False
+gate x=3000 open=True blocked=0.0s
+gate x=7150 open=True blocked=0.9s
+gate x=9950 open=True blocked=0.1s
+gate x=10280 open=True blocked=0.0s
+gate 3000 opened: blocked 0.0s, still inside: none
+gate 7150 opened: blocked 0.9s, still inside: none
+gate 9950 opened: blocked 0.1s, still inside: none
+gate 10280 opened: blocked 0.0s, still inside: none
+doombots detonated: 0
+act v4: PASS
+
+ACT 1 Queens: PASS
+ACT 2 Slice: PASS
+RESULT: PASS

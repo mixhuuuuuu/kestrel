@@ -33,6 +33,7 @@ namespace Kestrel
         public float Length = 11200f;
         public float GroundY = 560f;
         public float FinishX = 10850f;
+        public string Scene = "city";
         public readonly List<RectangleF> Platforms = new List<RectangleF>();
         public readonly List<SpawnDef> Spawns = new List<SpawnDef>();
         public readonly List<Vec2> CoinSpots = new List<Vec2>();
@@ -138,6 +139,65 @@ namespace Kestrel
             l.HealthSpots.Add(new Vec2(9080f, g - 54f));
             l.HealthSpots.Add(new Vec2(10120f, g - 54f));
             l.HealthSpots.Add(new Vec2(10260f, g - 54f));
+
+            return l;
+        }
+
+        /// <summary>
+        /// Chapter 1 playground: daylight Queens rooftops, Doombot prototypes and a
+        /// single lock-down gate. Story/dialogue hooks land on top of this.
+        /// </summary>
+        public static Level CreateQueens()
+        {
+            var l = new Level
+            {
+                Scene = "queens",
+                Length = 4200f,
+                GroundY = 560f,
+                FinishX = 4080f
+            };
+
+            float g = l.GroundY;
+
+            l.Platforms.Add(new RectangleF(700, 440, 200, 22));
+            l.Platforms.Add(new RectangleF(1200, 392, 220, 22));
+            l.Platforms.Add(new RectangleF(1700, 430, 240, 22));
+            l.Platforms.Add(new RectangleF(2300, 380, 220, 22));
+            l.Platforms.Add(new RectangleF(3000, 420, 260, 22));
+            l.Platforms.Add(new RectangleF(3500, 392, 200, 22));
+
+            l.Gates.Add(new Gate { X = 2600f });
+
+            l.Spawns.Add(new SpawnDef(640, g, EnemyType.Thug));
+            l.Spawns.Add(new SpawnDef(980, g, EnemyType.Thug));
+            l.Spawns.Add(new SpawnDef(1350, g, EnemyType.Doombot));
+            l.Spawns.Add(new SpawnDef(1750, g, EnemyType.Thug));
+            l.Spawns.Add(new SpawnDef(2100, g, EnemyType.Doombot));
+
+            l.Spawns.Add(new SpawnDef(2430, g, EnemyType.Thug));
+            l.Spawns.Add(new SpawnDef(2520, g, EnemyType.Doombot));
+            l.Spawns.Add(new SpawnDef(2560, g, EnemyType.Thug));
+
+            l.Spawns.Add(new SpawnDef(2960, g, EnemyType.Thug));
+            l.Spawns.Add(new SpawnDef(3300, g, EnemyType.Doombot));
+            l.Spawns.Add(new SpawnDef(3620, g, EnemyType.Thug));
+            l.Spawns.Add(new SpawnDef(3800, g, EnemyType.Thug));
+
+            for (float x = 320; x < 4000; x += 150)
+            {
+                if (((int)(x / 150) % 4) == 0) continue;
+                l.CoinSpots.Add(new Vec2(x, g - 62));
+            }
+
+            foreach (var p in l.Platforms)
+            {
+                float cx = p.Left + p.Width / 2f;
+                l.CoinSpots.Add(new Vec2(cx - 34f, p.Top - 44f));
+                l.CoinSpots.Add(new Vec2(cx + 34f, p.Top - 44f));
+            }
+
+            l.HealthSpots.Add(new Vec2(2180f, g - 54f));
+            l.HealthSpots.Add(new Vec2(3350f, g - 54f));
 
             return l;
         }

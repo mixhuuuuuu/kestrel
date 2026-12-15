@@ -257,7 +257,7 @@ namespace Kestrel
         }
     }
 
-    public enum EnemyType { Thug, Brute, Sentry, Doom }
+    public enum EnemyType { Thug, Brute, Sentry, Doombot, Doom }
 
     public sealed class Enemy
     {
@@ -277,6 +277,8 @@ namespace Kestrel
         public int Frame;
         public float AnimClock, AttackT;
         public bool ShotFired;
+        public float FuseT;          // Doombot self-destruct countdown, seconds left
+        public const float FuseTime = 3f;
 
         public RectangleF BodyRect
         {
@@ -285,6 +287,7 @@ namespace Kestrel
                 if (Type == EnemyType.Brute) return new RectangleF(X - 28f, Y - 96f, 56f, 96f);
                 if (Type == EnemyType.Sentry) return new RectangleF(X - 28f, Y - 34f, 56f, 68f);
                 if (Type == EnemyType.Doom) return new RectangleF(X - 34f, Y - 130f, 68f, 130f);
+                if (Type == EnemyType.Doombot) return new RectangleF(X - 24f, Y - 104f, 48f, 104f);
                 return new RectangleF(X - 20f, Y - 74f, 40f, 74f);
             }
         }
@@ -304,6 +307,10 @@ namespace Kestrel
             {
                 MaxHealth = 240; Damage = 15; AttackRange = 104f; MoveSpeed = 96f; Windup = 0.70f; Recover = 0.50f;
                 ShootCd = 2.8f;
+            }
+            else if (t == EnemyType.Doombot)
+            {
+                MaxHealth = 55; Damage = 12; AttackRange = 72f; MoveSpeed = 84f; Windup = 0.55f; Recover = 0.60f;
             }
             else
             {
@@ -344,6 +351,18 @@ namespace Kestrel
                 return;
             }
 
+            // Doombot: a lit fuse means it stops fighting and blows up. Hit it to make
+            // it happen sooner, run to make it happen to nobody.
+            if (Type == EnemyType.Doombot && FuseT > 0f)
+            {
+                FuseT -= dt;
+                VX = Util.Approach(VX, 0f, 2400f * dt);
+                if (FuseT <= 0f) { w.ExplodeDoombot(this); return; }
+                ApplyPhysics(dt, w);
+                UpdateAnim(w);
+                return;
+            }
+
             if (Type == EnemyType.Sentry)
             {
                 Y = HomeY + (float)Math.Sin(AnimT * 2.4f) * 7f;
@@ -379,6 +398,15 @@ namespace Kestrel
 
             float dist = Math.Abs(dx);
             float dy = Math.Abs(p.Y - Y);
+
+            if (Type == EnemyType.Doombot && FuseT <= 0f && (Health <= 16 || (dist < 58f && dy < 56f)))
+            {
+                FuseT = FuseTime;
+                if (HasToken) w.ReleaseAttackToken(this);
+                VX = 0f;
+                UpdateAnim(w);
+                return;
+            }
 
             if (Type == EnemyType.Doom && State == 0)
             {
@@ -463,6 +491,26 @@ namespace Kestrel
         {
             Art art;
             if (!w.EnemyArt.TryGetValue(Type, out art)) art = w.Art;
+
+            if (Type == EnemyType.Doombot)
+            {
+                if (FuseT > 0f)
+                {
+                    Anim = "countdown";
+                    Frame = Math.Min(7, (int)((1f - FuseT / FuseTime) * 8f));
+                    return;
+                }
+
+                string da;
+                if (HurtT > 0f) da = "down";
+                else if (State == 1 || State == 2 || State == 3) da = "strike";
+                else if (Math.Abs(VX) > 24f) da = "walk";
+                else da = "idle";
+
+                if (da != Anim) { Anim = da; AnimClock = 0f; }
+                Frame = art.FrameIndex(Anim, AnimClock);
+                return;
+            }
 
             string a;
             if (Type == EnemyType.Sentry) a = AttackT > 0f ? "attack" : "hover";

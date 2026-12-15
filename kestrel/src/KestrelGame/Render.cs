@@ -151,6 +151,8 @@ namespace Kestrel
             DrawProjectiles(g);
             DrawParticles(g);
 
+            if (Bg != null && Bg.Loaded) Bg.DrawFront(g, CamX);
+
             g.Restore(state);
 
             DrawHud(g);
@@ -166,6 +168,11 @@ namespace Kestrel
 
         void DrawBackground(Graphics g)
         {
+            if (Bg != null && Bg.Loaded)
+            {
+                Bg.DrawBack(g, CamX);
+                return;
+            }
             g.DrawImageUnscaled(skyBmp, 0, 0);
             DrawLayer(g, farBmp, 0.12f, 0);
             DrawLayer(g, midBmp, 0.28f, 0);
@@ -186,14 +193,25 @@ namespace Kestrel
         {
             float cam = CamX;
             float ground = Level.GroundY;
+            bool painted = Bg != null && Bg.Loaded;
 
-            using (var b = new SolidBrush(Color.FromArgb(255, 13, 19, 24)))
-                g.FillRectangle(b, 0, ground, 1280, 720 - ground);
+            if (Bg != null && Bg.Loaded)
+            {
+                // painted backdrop: only a soft shadow band so the floor reads, no flat fill
+                using (var lg = new LinearGradientBrush(new RectangleF(0, ground, 1280, 720 - ground),
+                    Color.FromArgb(150, 8, 12, 16), Color.FromArgb(238, 8, 12, 16), 90f))
+                    g.FillRectangle(lg, 0, ground, 1280, 720 - ground);
+            }
+            else
+            {
+                using (var b = new SolidBrush(Color.FromArgb(255, 13, 19, 24)))
+                    g.FillRectangle(b, 0, ground, 1280, 720 - ground);
+            }
 
-            using (var p = new Pen(Teal, 4f))
+            using (var p = new Pen(painted ? Color.FromArgb(150, 12, 12, 14) : Teal, painted ? 2.5f : 4f))
                 g.DrawLine(p, 0, ground + 1f, 1280, ground + 1f);
 
-            using (var p = new Pen(Color.FromArgb(110, 242, 166, 51), 1.5f))
+            using (var p = new Pen(Color.FromArgb(painted ? 60 : 110, 242, 166, 51), 1.5f))
                 g.DrawLine(p, 0, ground + 6f, 1280, ground + 6f);
 
             float seamStart = -(cam % 120f);
@@ -209,6 +227,26 @@ namespace Kestrel
             {
                 float x = pl.Left - cam;
                 if (x + pl.Width < -40f || x > 1320f) continue;
+
+                if (painted)
+                {
+                    // rooftop ledge: warm brick slab, lit coping, shadow underneath
+                    using (var b = new SolidBrush(Color.FromArgb(70, 0, 0, 0)))
+                        g.FillRectangle(b, x + 5f, pl.Top + 10f, pl.Width, pl.Height + 8f);
+                    using (var b = new SolidBrush(Color.FromArgb(242, 58, 38, 32)))
+                        g.FillRectangle(b, x, pl.Top, pl.Width, pl.Height);
+                    using (var b = new SolidBrush(Color.FromArgb(255, 152, 104, 76)))
+                        g.FillRectangle(b, x, pl.Top, pl.Width, 4f);
+                    using (var b = new SolidBrush(Color.FromArgb(120, 24, 14, 12)))
+                        for (float bx = x + 10f; bx < x + pl.Width - 8f; bx += 26f)
+                            g.FillRectangle(b, bx, pl.Top + 8f, 14f, 2f);
+                    using (var b = new SolidBrush(Color.FromArgb(150, 242, 166, 51)))
+                    {
+                        g.FillRectangle(b, x + 6f, pl.Top + 9f, 5f, 3f);
+                        g.FillRectangle(b, x + pl.Width - 11f, pl.Top + 9f, 5f, 3f);
+                    }
+                    continue;
+                }
 
                 using (var b = new SolidBrush(Color.FromArgb(255, 18, 30, 38)))
                     g.FillRectangle(b, x, pl.Top, pl.Width, pl.Height);
@@ -432,6 +470,7 @@ namespace Kestrel
                 {
                     if (e.Type == EnemyType.Sentry) DrawSentry(g, e, x);
                     else if (e.Type == EnemyType.Brute) DrawBrute(g, e, x);
+                    else if (e.Type == EnemyType.Doombot) DrawBrute(g, e, x);
                     else if (e.Type == EnemyType.Doom) DrawBrute(g, e, x);
                     else DrawThug(g, e, x);
                 }

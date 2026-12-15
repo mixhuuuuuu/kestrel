@@ -36,6 +36,7 @@ namespace Kestrel
 
         public readonly Art Art;
         public readonly Dictionary<EnemyType, Art> EnemyArt = new Dictionary<EnemyType, Art>();
+        public Backdrop Bg;
         public readonly SaveData Save;
 
         int nextEnemyId = 1;
@@ -51,7 +52,9 @@ namespace Kestrel
             EnemyArt[EnemyType.Brute] = LoadEnemyArt("brute", 120);
             EnemyArt[EnemyType.Sentry] = LoadEnemyArt("sentry", 62);
             EnemyArt[EnemyType.Doom] = LoadEnemyArt("doom", 138);
-            Level = Level.CreateSlice();
+            EnemyArt[EnemyType.Doombot] = LoadEnemyArt("doombot", 110);
+            Level = Level.CreateQueens();
+            Bg = Backdrop.Load(Level.Scene);
             Player = new Player();
             Player.Reset(220f, Level.GroundY);
         }
@@ -95,6 +98,15 @@ namespace Kestrel
                 d["attack"] = new AnimDef(6, 0.055f, false);
                 d["down"] = new AnimDef(4, 0.10f, false);
             }
+            else if (kind == "doombot")
+            {
+                d["idle"] = new AnimDef(8, 0.20f, true);
+                d["walk"] = new AnimDef(8, 0.13f, true);
+                d["strike"] = new AnimDef(8, 0.10f, false);
+                d["countdown"] = new AnimDef(8, 0.37f, false);
+                d["detonate"] = new AnimDef(8, 0.06f, false);
+                d["down"] = new AnimDef(8, 0.12f, false);
+            }
             else
             {
                 d["idle"] = new AnimDef(8, 0.16f, true);
@@ -113,7 +125,15 @@ namespace Kestrel
 
         public void StartRun()
         {
-            Level = Level.CreateSlice();
+            StartRun(Level.CreateQueens());
+        }
+
+        public void StartRun(Level level)
+        {
+            Level = level;
+            if (Bg != null) { Bg.Dispose(); Bg = null; }
+            Bg = Backdrop.Load(Level.Scene);
+            GateLog.Clear();
             Player.Reset(220f, Level.GroundY);
             Enemies.Clear();
             Pickups.Clear();
@@ -452,6 +472,10 @@ namespace Kestrel
                 e.HurtT = Math.Min(e.HurtT, 0.14f);
             }
 
+            // Doombot: a solid hit lights the fuse, so the fight is "hit it and back off".
+            if (e.Type == EnemyType.Doombot && e.FuseT <= 0f && e.Health > 0 && (e.Health <= 20 || heavy))
+                e.FuseT = Enemy.FuseTime;
+
             Combo++;
             ComboT = 2.2f;
             Score += 10 + Math.Min(40, Combo * 2);
@@ -460,6 +484,12 @@ namespace Kestrel
 
             if (e.Health <= 0)
             {
+                if (e.Type == EnemyType.Doombot)
+                {
+                    ExplodeDoombot(e);
+                    return;
+                }
+
                 e.Dead = true;
                 e.DeathT = 0f;
                 Kills++;
@@ -482,9 +512,38 @@ namespace Kestrel
             }
         }
 
-        public void DamagePlayer(int dmg, float fromX)
+        /// <summary>
+        /// A Doombot reaching the end of its fuse. Damages the hero inside the blast,
+        /// throws armour plates around, and leaves a dead shell for the "down" row.
+        /// </summary>
+        public void ExplodeDoombot(Enemy e)
         {
-            if (Player.Dead) return;
+            if (e.Dead) return;
+
+            e.Dead = true;
+            e.DeathT = 0f;
+            e.FuseT = 0f;
+            e.HasToken = false;
+            e.Anim = "down";
+            e.Frame = 7;
+            Kills++;
+            Score += 150;
+            Pickups.Add(new Pickup { X = e.X, Y = e.Y - 30f, Value = 3 });
+
+            float dist = Math.Abs(Player.X - e.X);
+            if (!Player.Dead && dist < 170f && Math.Abs(Player.Y - e.Y) < 140f)
+                DamagePlayer(dist < 80f ? 22 : 12, e.X);
+
+            SpawnSpark(e.X, e.Y - 62f, Color.FromArgb(255, 244, 216), 26);
+            SpawnSpark(e.X, e.Y - 50f, Color.FromArgb(242, 166, 51), 18);
+            SpawnSpark(e.X, e.Y - 76f, Color.FromArgb(126, 222, 232), 10);
+            Shake = Math.Max(Shake, 11f);
+            HitFlash = Math.Max(HitFlash, 0.35f);
+            GateLog.Add("doombot detonated at x=" + e.X.ToString("0"));
+        }
+
+        public void DamagePlayer(int dmg, float fromX)
+        {            if (Player.Dead) return;
             if (Player.Invuln > 0f || Player.DashT > 0f) return;
 
             Player.Health -= dmg;
@@ -635,6 +694,7 @@ namespace Kestrel
         public void Dispose()
         {
             Art.Dispose();
+            if (Bg != null) { Bg.Dispose(); Bg = null; }
             DisposeVisuals();
         }
 
