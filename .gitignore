@@ -13,3 +13,25 @@ comic/
 
 # raw panel sweep from tools/extract_panels.py, regenerable
 kestrel/art/story/c1/_auto/
+
+# secrets and local-only config - never commit these
+.env
+.env.*
+*.env
+secrets/
+*.secret
+*.secrets
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+*.jks
+appsettings.*.local.json
+appsettings.Local.json
+*.local.json
+.npmrc
+.aws/
+.azure/
+.vs/
+.idea/
